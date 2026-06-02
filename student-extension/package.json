@@ -1,0 +1,47 @@
+{
+  "name": "classroom-sync-student",
+  "displayName": "Classroom Sync — Student",
+  "description": "Sync your code with your instructor in real-time",
+  "version": "1.0.0",
+  "publisher": "classroom",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "classroomSync.connect",
+        "title": "Classroom Sync: Connect to Instructor"
+      },
+      {
+        "command": "classroomSync.disconnect",
+        "title": "Classroom Sync: Disconnect"
+      }
+    ],
+    "configuration": {
+      "title": "Classroom Sync",
+      "properties": {
+        "classroomSync.serverUrl": {
+          "type": "string",
+          "default": "ws://192.168.1.40:3000",
+          "description": "WebSocket URL of instructor's machine"
+        },
+        "classroomSync.studentName": {
+          "type": "string",
+          "default": "",
+          "description": "Your name shown to instructor"
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "ws": "^8.21.0"
+  }
+}

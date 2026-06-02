@@ -1,0 +1,86 @@
+{
+  "name": "classroom-sync-instructor",
+  "displayName": "Classroom Sync — Instructor",
+  "description": "See and edit all student code as real files in VS Code",
+  "version": "1.0.0",
+  "publisher": "classroom",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "classroomInstructor.connect",
+        "title": "Classroom Sync: Connect as Instructor"
+      },
+      {
+        "command": "classroomInstructor.disconnect",
+        "title": "Classroom Sync: Disconnect"
+      },
+      {
+        "command": "classroomInstructor.pushFix",
+        "title": "Classroom Sync: Push Fix to Student",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "classroomInstructor.broadcast",
+        "title": "Classroom Sync: Broadcast Message to All"
+      },
+      {
+        "command": "classroomInstructor.messageStudent",
+        "title": "Classroom Sync: Message Student",
+        "icon": "$(comment)"
+      },
+      {
+        "command": "classroomInstructor.refresh",
+        "title": "Classroom Sync: Refresh Students",
+        "icon": "$(refresh)"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "classroomStudents",
+          "name": "Classroom Students",
+          "icon": "$(person-add)"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "classroomInstructor.refresh",
+          "when": "view == classroomStudents",
+          "group": "navigation"
+        },
+        {
+          "command": "classroomInstructor.broadcast",
+          "when": "view == classroomStudents",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "classroomInstructor.messageStudent",
+          "when": "viewItem == student",
+          "group": "inline"
+        },
+        {
+          "command": "classroomInstructor.pushFix",
+          "when": "viewItem == studentFile",
+          "group": "inline"
+        }
+      ]
+    }
+  },
+  "dependencies": {
+    "ws": "^8.21.0"
+  }
+}

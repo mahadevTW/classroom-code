@@ -1,0 +1,8 @@
+{
+  "name": "classroom-sync-server",
+  "version": "1.0.0",
+  "description": "Classroom Sync WebSocket server — run this on instructor's machine",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "ws": "^8.14.0" }
+}
